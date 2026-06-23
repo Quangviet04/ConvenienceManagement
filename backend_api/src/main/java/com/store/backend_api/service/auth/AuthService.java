@@ -1,0 +1,79 @@
+package com.store.backend_api.service.auth;
+
+import com.store.backend_api.dto.auth.*;
+import com.store.backend_api.entity.CustomerEntity;
+import com.store.backend_api.entity.UserEntity;
+import com.store.backend_api.entity.enums.MembershipTier;
+import com.store.backend_api.entity.enums.Role;
+import com.store.backend_api.entity.enums.UserStatus;
+import com.store.backend_api.repository.CustomerRepository;
+import com.store.backend_api.repository.UserRepository;
+import com.store.backend_api.security.JwtService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final CustomerRepository customerRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    public AuthResponse register(RegisterRequest request) {
+
+        if (userRepository.existsByPhoneNumber(request.getPhoneNumber())) {
+            throw new RuntimeException("Phone number already exists");
+        }
+
+        UserEntity user = UserEntity.builder()
+                .phoneNumber(request.getPhoneNumber())
+                .passwordHash(passwordEncoder.encode(request.getPassword()))
+                .fullName(request.getFullName())
+                .role(Role.Customer)
+                .status(UserStatus.Active)
+                .build();
+
+        user = userRepository.save(user);
+
+        CustomerEntity customer = CustomerEntity.builder()
+                .user(user)
+                .loyaltyPoints(0)
+                .tier(MembershipTier.Silver)
+                .build();
+
+        customerRepository.save(customer);
+
+        String token = jwtService.generateToken(user.getPhoneNumber());
+
+        return AuthResponse.builder()
+                .accessToken(token)
+                .fullName(user.getFullName())
+                .role(user.getRole().name())
+                .build();
+    }
+
+    public AuthResponse login(LoginRequest request) {
+
+        UserEntity user = userRepository
+                .findByPhoneNumber(request.getPhoneNumber())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!passwordEncoder.matches(
+                request.getPassword(),
+                user.getPasswordHash()
+        )) {
+            throw new RuntimeException("Invalid password");
+        }
+
+        String token = jwtService.generateToken(user.getPhoneNumber());
+
+        return AuthResponse.builder()
+                .accessToken(token)
+                .fullName(user.getFullName())
+                .role(user.getRole().name())
+                .build();
+    }
+}
