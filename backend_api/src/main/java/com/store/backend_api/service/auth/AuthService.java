@@ -7,6 +7,8 @@ import com.store.backend_api.entity.enums.MembershipTier;
 import com.store.backend_api.entity.enums.Role;
 import com.store.backend_api.entity.enums.UserStatus;
 import com.store.backend_api.repository.CustomerRepository;
+import com.store.backend_api.repository.StaffRepository;
+import com.store.backend_api.repository.StoreRepository;
 import com.store.backend_api.repository.UserRepository;
 import com.store.backend_api.security.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,8 @@ public class AuthService {
     private final CustomerRepository customerRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final StaffRepository staffRepository;
+    private final StoreRepository storeRepository;
 
     public AuthResponse register(RegisterRequest request) {
 
@@ -70,10 +74,43 @@ public class AuthService {
 
         String token = jwtService.generateToken(user.getPhoneNumber());
 
+        Integer customerId = null;
+        Long staffId = null;
+        Integer storeId = null;
+        if (user.getRole() == Role.Customer) {
+
+            CustomerEntity customer =
+                    customerRepository
+                            .findById(user.getUserId())
+                            .orElseThrow();
+
+            customerId = customer.getCustomerId();
+
+        }
+
+        if (user.getRole() == Role.Staff) {
+
+            var staff =
+                    staffRepository
+                            .findById(user.getUserId().longValue())
+                            .orElseThrow();
+
+            staffId = staff.getStaffId();
+
+            if (staff.getStore() != null) {
+                storeId = staff.getStore().getStoreId();
+            }
+
+        }
+
+
         return AuthResponse.builder()
                 .accessToken(token)
                 .fullName(user.getFullName())
                 .role(user.getRole().name())
+                .customerId(customerId)
+                .staffId(staffId)
+                .storeId(storeId)
                 .build();
     }
 }

@@ -4,5 +4,5 @@ import com.store.backend_api.entity.StoreEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface StoreRepository
-        extends JpaRepository<StoreEntity, Long> {
+        extends JpaRepository<StoreEntity, Integer> {
 }

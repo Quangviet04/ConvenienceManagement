@@ -9,4 +9,6 @@ public interface ProductRepository
         extends JpaRepository<ProductEntity, Long> {
 
     List<ProductEntity> findByProductNameContainingIgnoreCase(String keyword);
+    List<ProductEntity> findByIsActive(Boolean isActive);
+    List<ProductEntity> findByCategory_CategoryId(Long categoryId);
 }

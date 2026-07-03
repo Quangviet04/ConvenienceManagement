@@ -35,6 +35,13 @@ public class OrderServiceImpl implements OrderService {
     public OrderResponse checkout(
             CheckoutRequest request
     ) {
+        System.out.println("=================================");
+        System.out.println("CHECKOUT START");
+        System.out.println("CUSTOMER ID = " + request.getCustomerId());
+        System.out.println("STORE ID = " + request.getStoreId());
+        System.out.println("ORDER TYPE = " + request.getOrderType());
+        System.out.println("VOUCHER CODE = " + request.getVoucherCode());
+        System.out.println("=================================");
 
         CustomerEntity customer =
                 customerRepository
@@ -76,12 +83,15 @@ public class OrderServiceImpl implements OrderService {
                                 BigDecimal.ZERO,
                                 BigDecimal::add
                         );
+        System.out.println("TOTAL = " + total);
         BigDecimal finalAmount = total;
 
         VoucherEntity voucher = null;
 
         if (request.getVoucherCode() != null
                 && !request.getVoucherCode().isBlank()) {
+            System.out.println("ENTER VOUCHER BLOCK");
+
 
             voucher = voucherRepository
                     .findByVoucherCode(
@@ -92,6 +102,15 @@ public class OrderServiceImpl implements OrderService {
                                     "Voucher not found"
                             )
                     );
+            System.out.println(
+                    "FOUND VOUCHER = "
+                            + voucher.getVoucherCode()
+            );
+
+            System.out.println(
+                    "DISCOUNT = "
+                            + voucher.getDiscountAmount()
+            );
 
             if (voucher.getStatus()
                     != VoucherStatus.ACTIVE) {
@@ -114,14 +133,23 @@ public class OrderServiceImpl implements OrderService {
                     total.subtract(
                             voucher.getDiscountAmount()
                     );
+            System.out.println(
+                    "AFTER DISCOUNT = "
+                            + finalAmount
+            );
 
             if (finalAmount.compareTo(
                     BigDecimal.ZERO
             ) < 0) {
 
                 finalAmount = BigDecimal.ZERO;
+                System.out.println(
+                        "FINAL AMOUNT BEFORE SAVE = "
+                                + finalAmount
+                );
             }
         }
+
 
         OrderEntity order =
                 OrderEntity.builder()
@@ -231,7 +259,9 @@ public class OrderServiceImpl implements OrderService {
                         order.getOrderStatus().name()
                 )
                 .build();
+
     }
+
     @Override
     public List<OrderHistoryResponse>
     getOrderHistory(Integer customerId) {

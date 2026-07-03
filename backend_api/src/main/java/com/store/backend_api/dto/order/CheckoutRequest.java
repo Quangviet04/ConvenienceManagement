@@ -10,7 +10,7 @@ public class CheckoutRequest {
 
     private Long customerId;
 
-    private Long storeId;
+    private Integer  storeId;
 
     private String voucherCode;
 
