@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/features/manager/dashboard/screen/manager_dashboard_screen.dart';
+import 'package:mobile_app/features/manager/inventory/screen/manager_inventory_screen.dart';
+import 'package:mobile_app/features/manager/report/screen/manager_report_screen.dart';
+import 'package:mobile_app/features/manager/staff/screen/manager_staff_screen.dart';
+import 'package:mobile_app/features/manager/voucher/screen/manager_voucher_screen.dart';
 
 import '../product/screen/manager_product_screen.dart';
 
@@ -37,35 +42,68 @@ class ManagerHomeScreen extends StatelessWidget {
               context,
               icon: Icons.inventory,
               title: "Inventory",
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ManagerInventoryScreen(),
+                  ),
+                );
+              },
             ),
 
             _buildMenu(
               context,
               icon: Icons.discount,
               title: "Voucher",
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ManagerVoucherScreen(),
+                  ),
+                );
+              },
             ),
 
             _buildMenu(
               context,
               icon: Icons.people,
               title: "Staff",
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ManagerStaffScreen()),
+                );
+              },
             ),
 
             _buildMenu(
               context,
               icon: Icons.bar_chart,
               title: "Reports",
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ManagerReportScreen(),
+                  ),
+                );
+              },
             ),
 
             _buildMenu(
               context,
               icon: Icons.analytics,
               title: "Analytics",
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ManagerDashboardScreen(),
+                  ),
+                );
+              },
             ),
           ],
         ),

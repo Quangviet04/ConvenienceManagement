@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/features/auth/model/register_request.dart';
+import 'package:mobile_app/features/auth/model/reset_password_request.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/login_request.dart';
@@ -49,5 +51,43 @@ class AuthProvider extends ChangeNotifier {
       isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<bool> register(
+    String fullName,
+    String phoneNumber,
+    String password,
+  ) async {
+    isLoading = true;
+    notifyListeners();
+
+    bool success = await _authService.register(
+      RegisterRequest(
+        fullName: fullName,
+
+        phoneNumber: phoneNumber,
+
+        password: password,
+      ),
+    );
+
+    isLoading = false;
+    notifyListeners();
+
+    return success;
+  }
+
+  Future<bool> resetPassword(String phoneNumber, String newPassword) async {
+    isLoading = true;
+    notifyListeners();
+
+    bool success = await _authService.resetPassword(
+      ResetPasswordRequest(phoneNumber: phoneNumber, newPassword: newPassword),
+    );
+
+    isLoading = false;
+    notifyListeners();
+
+    return success;
   }
 }

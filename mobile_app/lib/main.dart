@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/features/manager/dashboard/provider/manager_dashboard_provider.dart';
+import 'package:mobile_app/features/manager/inventory/provider/manager_inventory_provider.dart';
+import 'package:mobile_app/features/manager/report/provider/manager_report_provider.dart';
+import 'package:mobile_app/features/manager/staff/provider/manager_staff_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'features/auth/provider/auth_provider.dart';
@@ -14,6 +18,7 @@ import 'features/staff/report/provider/report_provider.dart';
 import 'features/staff/shift/provider/shift_provider.dart';
 import 'features/staff/order/provider/staff_order_provider.dart';
 import 'features/manager/product/provider/manager_product_provider.dart';
+import 'features/manager/voucher/provider/manager_voucher_provider.dart';
 
 void main() {
   runApp(
@@ -42,6 +47,16 @@ void main() {
         ChangeNotifierProvider(create: (_) => StaffOrderProvider()),
 
         ChangeNotifierProvider(create: (_) => ManagerProductProvider()),
+
+        ChangeNotifierProvider(create: (_) => ManagerInventoryProvider()),
+
+        ChangeNotifierProvider(create: (_) => ManagerVoucherProvider()),
+
+        ChangeNotifierProvider(create: (_) => ManagerStaffProvider()),
+
+        ChangeNotifierProvider(create: (_) => ManagerReportProvider()),
+
+        ChangeNotifierProvider(create: (_) => ManagerDashboardProvider()),
       ],
       child: const MyApp(),
     ),
