@@ -4,6 +4,7 @@ import com.store.backend_api.dto.auth.*;
 import com.store.backend_api.service.auth.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,5 +26,21 @@ public class AuthController {
             @Valid @RequestBody LoginRequest request
     ) {
         return authService.login(request);
+    }
+    @PutMapping("/reset-password")
+    public ResponseEntity<String> resetPassword(
+
+            @Valid
+            @RequestBody
+            ResetPasswordRequest request
+
+    ) {
+
+        authService.resetPassword(request);
+
+        return ResponseEntity.ok(
+                "Password reset successfully"
+        );
+
     }
 }

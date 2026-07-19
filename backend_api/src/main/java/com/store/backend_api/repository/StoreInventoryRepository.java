@@ -21,4 +21,8 @@ public interface StoreInventoryRepository
             Integer storeId,
             Long productId
     );
+    List<StoreInventoryEntity>
+    findByProductProductNameContainingIgnoreCase(String keyword);
+    List<StoreInventoryEntity>
+    findByQuantityLessThanEqual(Integer quantity);
 }

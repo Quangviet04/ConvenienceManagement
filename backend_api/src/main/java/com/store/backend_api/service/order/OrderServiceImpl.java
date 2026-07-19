@@ -10,7 +10,9 @@ import com.store.backend_api.entity.enums.OrderStatus;
 import com.store.backend_api.entity.enums.PaymentStatus;
 import com.store.backend_api.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -115,8 +117,9 @@ public class OrderServiceImpl implements OrderService {
             if (voucher.getStatus()
                     != VoucherStatus.ACTIVE) {
 
-                throw new RuntimeException(
-                        "Voucher inactive"
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Voucher is inactive"
                 );
             }
 
@@ -124,8 +127,9 @@ public class OrderServiceImpl implements OrderService {
                     voucher.getMinOrderValue()
             ) < 0) {
 
-                throw new RuntimeException(
-                        "Order value not enough"
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Minimum order value not reached"
                 );
             }
 

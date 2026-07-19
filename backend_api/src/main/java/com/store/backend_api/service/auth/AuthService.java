@@ -113,4 +113,33 @@ public class AuthService {
                 .storeId(storeId)
                 .build();
     }
+    public void resetPassword(
+            ResetPasswordRequest request
+    ) {
+
+        UserEntity user = userRepository
+
+                .findByPhoneNumber(
+                        request.getPhoneNumber()
+                )
+
+                .orElseThrow(
+
+                        () -> new RuntimeException(
+                                "Phone number not found"
+                        )
+
+                );
+
+        user.setPasswordHash(
+
+                passwordEncoder.encode(
+                        request.getNewPassword()
+                )
+
+        );
+
+        userRepository.save(user);
+
+    }
 }

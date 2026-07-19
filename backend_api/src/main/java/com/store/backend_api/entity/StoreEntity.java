@@ -1,28 +1,28 @@
-package com.store.backend_api.entity;
+    package com.store.backend_api.entity;
 
-import com.store.backend_api.entity.enums.StoreStatus;
-import jakarta.persistence.*;
-import lombok.*;
+    import com.store.backend_api.entity.enums.StoreStatus;
+    import jakarta.persistence.*;
+    import lombok.*;
 
-@Getter
-@Setter
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Entity
-@Table(name = "stores")
-public class StoreEntity {
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Entity
+    @Table(name = "stores")
+    public class StoreEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "store_id")
-    private Integer storeId;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "store_id")
+        private Integer storeId;
 
-    @Column(name = "store_name")
-    private String storeName;
+        @Column(name = "store_name")
+        private String storeName;
 
-    private String address;
+        private String address;
 
-    @Enumerated(EnumType.STRING)
-    private StoreStatus status;
-}
+        @Enumerated(EnumType.STRING)
+        private StoreStatus status;
+    }
