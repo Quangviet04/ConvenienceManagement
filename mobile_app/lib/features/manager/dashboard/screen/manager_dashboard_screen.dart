@@ -54,7 +54,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
 
                     mainAxisSpacing: 16,
 
-                    childAspectRatio: 1.4,
+                    childAspectRatio: 1.0,
 
                     children: [
                       _buildCard(

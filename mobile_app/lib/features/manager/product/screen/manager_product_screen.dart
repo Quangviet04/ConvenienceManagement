@@ -95,52 +95,72 @@ class _ManagerProductScreenState extends State<ManagerProductScreen> {
 
                       return Card(
                         margin: const EdgeInsets.all(10),
-
-                        child: ListTile(
-                          title: Text(product.productName),
-
-                          subtitle: Column(
+                        elevation: 4,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
-
                             children: [
-                              Text("Barcode : ${product.barcode}"),
-
-                              Text("Category : ${product.category}"),
-
-                              Text("Price : ${product.basePrice}"),
-
-                              Text(product.isActive ? "ACTIVE" : "INACTIVE"),
-                            ],
-                          ),
-
-                          trailing: SizedBox(
-                            width: 60,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  icon: const Icon(Icons.edit),
-
-                                  onPressed: () async {
-                                    await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            EditProductScreen(product: product),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      product.productName,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
                                       ),
-                                    );
+                                    ),
 
-                                    if (!context.mounted) return;
+                                    const SizedBox(height: 6),
 
-                                    provider.loadProducts();
-                                  },
+                                    Text("Barcode : ${product.barcode}"),
+
+                                    Text("Category : ${product.category}"),
+
+                                    Text("Price : ${product.basePrice}"),
+
+                                    const SizedBox(height: 6),
+
+                                    Text(
+                                      product.isActive ? "ACTIVE" : "INACTIVE",
+                                      style: TextStyle(
+                                        color: product.isActive
+                                            ? Colors.green
+                                            : Colors.red,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
                                 ),
+                              ),
 
-                                Transform.scale(
-                                  scale: 0.8,
-                                  child: Switch(
+                              Column(
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(Icons.edit),
+                                    onPressed: () async {
+                                      await Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => EditProductScreen(
+                                            product: product,
+                                          ),
+                                        ),
+                                      );
+
+                                      if (!context.mounted) return;
+
+                                      provider.loadProducts();
+                                    },
+                                  ),
+
+                                  Switch(
                                     value: product.isActive,
-
                                     onChanged: (value) {
                                       provider.updateStatus(
                                         product.productId,
@@ -148,9 +168,9 @@ class _ManagerProductScreenState extends State<ManagerProductScreen> {
                                       );
                                     },
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       );
